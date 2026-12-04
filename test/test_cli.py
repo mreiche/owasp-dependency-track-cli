@@ -16,8 +16,7 @@ def test_cli_with_invalid_env_fails():
         "owasp-dt-cli",
         "--env",
         "katze",
-        "metrics",
-        "prometheus",
+        "project",
     ]
     with pytest.raises(expected_exception=SystemExit) as e:
         cli.main()
