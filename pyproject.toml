@@ -15,7 +15,6 @@ dependencies = [
     "tabulate==0.10.0",
     "colorama==0.4.6",
     "dotenv== 0.9.9",
-    "prometheus-client==0.26.0",
 ]
 
 [project.scripts]

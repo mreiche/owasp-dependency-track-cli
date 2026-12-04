@@ -4,7 +4,6 @@ from argparse import ArgumentParser
 
 from owasp_dt_cli import config, models
 from owasp_dt_cli.analyze import handle_analyze
-from owasp_dt_cli.metrics import handle_prometheus_metrics
 from owasp_dt_cli.project import (
     handle_project_activate,
     handle_project_cleanup,
@@ -73,14 +72,6 @@ def create_parser():
     report = subparsers.add_parser("report", help="Creates a report only (requires permissions: VIEW_POLICY_VIOLATION, VIEW_VULNERABILITY)")
     add_project_params(report)
     report.set_defaults(func=handle_report)
-
-    metrics = subparsers.add_parser("metrics", help="Provides metrics (requires permissions: VIEW_POLICY_VIOLATION, VIEW_VULNERABILITY)")
-    metrics_sub_parsers = metrics.add_subparsers(dest="type", required=True)
-    prometheus = metrics_sub_parsers.add_parser("prometheus", help="Provides Prometheus metrics for findings and violations")
-    prometheus.add_argument("--serve", help="Setup a HTTP server", action="store_true", default=False)
-    prometheus.add_argument("--serve-port", help="Metrics HTTP server port", type=int, default=8198)
-    prometheus.add_argument("--scrape-interval", help="Metrics scrape interval in seconds", type=int, default=3600)
-    metrics.set_defaults(func=handle_prometheus_metrics)
 
     project = subparsers.add_parser("project", help="Manipulate project data. Requires permission: PORTFOLIO_MANAGEMENT")
     project_sub_parsers = project.add_subparsers(dest="type", required=True)
