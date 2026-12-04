@@ -40,7 +40,6 @@ podman|docker \
 - `upload`: Uploads a SBOM only
 - `analyze`: Analyzes and reports a project
 - `report`: Creates a report only
-- `metrics prometheus`: Provides Prometheus metrics as `owasp_dtrack_cvss_score` and `owasp_dtrack_violations` Gauge series
 - `project upsert`: Upserts a project by file or JSON string
 - `project remove-property`: Removes a property from a project
 - `project activate`: Activates a project and adds the `keepActive` property
@@ -52,7 +51,6 @@ podman|docker \
 owasp-dtrack-cli upload --parent-name "MyGroup" /path/to/sbom.json
 owasp-dtrack-cli analyze --project-name "My project" --latest
 owasp-dtrack-cli test --auto-create /path/to/sbom.json
-owasp-dtrack-cli metrics prometheus --serve
 owasp-dtrack-cli project upsert --json '{ "name": "My project" }'
 ```
 
