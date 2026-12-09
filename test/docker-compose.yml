@@ -61,7 +61,7 @@ services:
     restart: unless-stopped
 
   trivy:
-    image: aquasec/trivy:0.76.2
+    image: aquasec/trivy:0.77.0
     command:
       - server
       - --listen
