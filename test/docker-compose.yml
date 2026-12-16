@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: dependencytrack/frontend:5.2.2
+    image: dependencytrack/frontend:5.2.3
     environment:
       API_BASE_URL: "http://localhost:8080"
     ports:
